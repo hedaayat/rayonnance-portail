@@ -1,0 +1,17 @@
+# ~/.config/systemd/user/rayonnance-portail.service  (user service, no sudo needed)
+#   systemctl --user daemon-reload && systemctl --user enable --now rayonnance-portail
+#   loginctl enable-linger $USER   # keep it running after logout (needs sudo once)
+[Unit]
+Description=Rayonnance portal (static page + links API)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/rayonnance-portail
+Environment=PORT=8089
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=%h/rayonnance-portail/data
+ExecStart=/usr/bin/python3 server.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

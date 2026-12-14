@@ -88,7 +88,7 @@ body {
 .search-input::placeholder { color: var(--text-muted); }
 .search-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(6,147,227,.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 /* ===== Buttons ===== */
@@ -112,7 +112,7 @@ body {
   color: #fff;
   border-color: var(--accent);
 }
-.btn-primary:hover { background: #0881cc; border-color: #0881cc; }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 85%, black); border-color: color-mix(in srgb, var(--accent) 85%, black); }
 
 .btn-secondary {
   background: transparent;
@@ -154,7 +154,7 @@ body {
 }
 .tab:hover { color: var(--text); background: var(--bg-card); }
 .tab.active {
-  background: rgba(6,147,227,.15);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -170,7 +170,7 @@ body {
   line-height: 1.5;
 }
 .tab.active .tab-badge {
-  background: rgba(6,147,227,.3);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--accent);
 }
 
@@ -206,7 +206,7 @@ body {
 .card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 24px rgba(6,147,227,.12);
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .card-icon {
@@ -273,6 +273,71 @@ body {
 }
 .card-btn:hover { border-color: var(--text-muted); color: var(--text); }
 .card-btn.delete:hover { border-color: var(--danger); color: var(--danger); }
+
+.card-btn.pin.on { color: #e3b341; border-color: #e3b341; }
+.card-wrapper.pinned .card { border-color: rgba(227,179,65,.45); }
+
+/* Login chip: sits over the card's bottom padding, outside the <a> */
+.card.has-login { padding-bottom: 2.8rem; }
+.card-login {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: .9rem;
+  font-size: .72rem;
+  text-align: left;
+  color: var(--text-muted);
+  background: var(--bg-modal);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .2rem .45rem;
+  cursor: copy;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-login:hover { color: var(--text); border-color: var(--accent); }
+
+/* Drag and drop */
+.card-wrapper.dragging { opacity: .4; }
+.card-wrapper.drop-target .card { border-color: var(--accent-2); border-style: dashed; }
+
+/* ===== Profile + sync ===== */
+.profile-select {
+  margin-left: .75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: .8rem;
+  padding: .35rem .5rem;
+  cursor: pointer;
+}
+.profile-select:focus { outline: none; border-color: var(--accent); }
+
+.sync-status { font-size: .7rem; color: var(--text-muted); white-space: nowrap; }
+.sync-status.synced { color: var(--success); }
+.sync-status.saving { color: var(--accent); }
+.sync-status.error  { color: var(--danger); }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--bg-modal);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .6rem 1rem;
+  font-size: .82rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+  z-index: 400;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
 
 /* ===== Empty state ===== */
 .empty-state {
@@ -362,7 +427,7 @@ body {
 }
 .form-group input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(6,147,227,.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .form-group input::placeholder { color: var(--text-muted); }
 

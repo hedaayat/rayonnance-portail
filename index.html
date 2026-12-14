@@ -18,9 +18,11 @@
         <span class="brand-name">Rayonnance</span>
         <span class="brand-sub">Internal Applications</span>
       </div>
+      <select id="profile-select" class="profile-select" aria-label="Profile" title="Profile"></select>
+      <span id="sync-status" class="sync-status local">○ local only</span>
     </div>
     <div class="header-actions">
-      <input type="text" id="search-input" class="search-input" placeholder="Search…" autocomplete="off" />
+      <input type="text" id="search-input" class="search-input" placeholder="Search…  ( / )" autocomplete="off" title="Press / to search, Enter to open the first match" />
       <button class="btn btn-primary" id="btn-add">+ Add</button>
       <label class="btn btn-secondary" title="Import JSON">
         ↑ Import
@@ -66,6 +68,11 @@
         </div>
 
         <div class="form-group">
+          <label for="field-login">Login <span class="form-hint">(account to use, copied when you open the link; never a password)</span></label>
+          <input type="text" id="field-login" placeholder="marc@company.com" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
           <label for="field-description">Description</label>
           <input type="text" id="field-description" placeholder="Short description" />
         </div>
@@ -91,6 +98,8 @@
     <button class="btn btn-danger" id="confirm-yes">Delete</button>
     <button class="btn btn-secondary" id="confirm-no">Cancel</button>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
