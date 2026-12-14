@@ -103,14 +103,14 @@ async function pullFromServer() {
 }
 
 // ── Profiles ───────────────────────────────────────────
-// Brand per profile; any other profile gets the default look with its own name.
+// Brand per profile; any other profile gets the Fardon HQ look with its own name.
 const THEMES = {
   rayonnance: { name: 'Rayonnance', sub: 'Internal Applications', accent: '#0693e3' },
   'fardon-hq': { name: 'Fardon HQ', sub: 'Internal Services', accent: '#C9A84C' },
 };
 
 function applyTheme() {
-  const t = THEMES[profile] || { ...THEMES[DEFAULT_PROFILE], name: profile };
+  const t = THEMES[profile] || { ...THEMES['fardon-hq'], name: profile };
   document.querySelector('.brand-name').textContent = t.name;
   document.querySelector('.brand-sub').textContent = t.sub;
   document.documentElement.style.setProperty('--accent', t.accent);
