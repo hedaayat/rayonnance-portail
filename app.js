@@ -105,8 +105,8 @@ async function pullFromServer() {
 // ── Profiles ───────────────────────────────────────────
 // Brand per profile; any other profile gets the Fardon HQ look with its own name.
 const THEMES = {
-  rayonnance: { name: 'Rayonnance', sub: 'Internal Applications', accent: '#0693e3' },
-  'fardon-hq': { name: 'Fardon HQ', sub: 'Internal Services', accent: '#C9A84C' },
+  rayonnance: { name: 'Rayonnance', sub: 'Internal Applications', accent: '#0693e3', icon: 'favicon.ico' },
+  'fardon-hq': { name: 'Fardon HQ', sub: 'Internal Services', accent: '#C9A84C', icon: 'icons/fardon-hq/favicon.ico' },
 };
 
 function applyTheme() {
@@ -115,6 +115,7 @@ function applyTheme() {
   document.querySelector('.brand-sub').textContent = t.sub;
   document.documentElement.style.setProperty('--accent', t.accent);
   document.title = `${t.name} — ${t.sub}`;
+  document.querySelector('link[rel="icon"]').href = t.icon;
 }
 
 function renderProfiles() {

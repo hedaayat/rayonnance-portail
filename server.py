@@ -72,7 +72,8 @@ class Handler(SimpleHTTPRequestHandler):
             if not p.exists():
                 return self.send_json(404, {"error": "no such profile"})
             return self.send_json(200, json.loads(p.read_text(encoding="utf-8")))
-        if path not in STATIC:  # never serve data/, server.py, .git, ...
+        is_icon = path.startswith("/icons/") and ".." not in path and path.endswith((".ico", ".png"))
+        if path not in STATIC and not is_icon:  # never serve data/, server.py, .git, ...
             return self.send_json(404, {"error": "not found"})
         return super().do_GET()
 

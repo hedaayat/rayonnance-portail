@@ -47,6 +47,8 @@ class ServerTest(unittest.TestCase):
 
     def test_static_whitelist(self):
         self.assertEqual(self.req("/index.html")[0], 200)
+        self.assertEqual(self.req("/icons/fardon-hq/favicon.ico")[0], 200)
+        self.assertEqual(self.req("/icons/../server.py")[0], 404)
         self.assertEqual(self.req("/server.py")[0], 404)
         self.assertEqual(self.req("/data/test-1.json")[0], 404)
 
